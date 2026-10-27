@@ -286,7 +286,7 @@ paths:
         - Tournament Data
       summary: Get Event Points
       description: >-
-        Fetch official points earned per player for a given tournId and year —
+        Fetch official points earned per player for a given tournId and year --
         FedExCup points on the PGA Tour, Race to Dubai points on the DP World
         Tour. Not supported for LIV.
       parameters:
@@ -385,7 +385,7 @@ paths:
       deprecated: true
       description: >-
         Fetch the FedExCup or Official World Golf Ranking (OWGR) leaderboard
-        for a given year. Deprecated — prefer /rankings (tour points
+        for a given year. Deprecated -- prefer /rankings (tour points
         standings, incl. Race to Dubai) and /owgr (world ranking).
       parameters:
         - name: year
@@ -1003,15 +1003,26 @@ components:
               rank:
                 type: integer
                 format: int32
+                description: >-
+                  Standings position. For the FedEx Cup (orgId 1), once a season
+                  concludes rank reflects the final Tour Championship finish (the
+                  Cup champion is rank 1), so it may not match totalPoints order.
               previousRank:
                 type: string
               totalPoints:
                 type: string
+                description: >-
+                  Season-long points total (FedExCup points for orgId 1, Race to
+                  Dubai points for orgId 3).
               events:
                 type: string
+                description: >-
+                  Events played. Tour-dependent: provided for the DP World Tour
+                  (orgId 3); not available for the PGA FedEx Cup (orgId 1).
               numWins:
                 type: string
               numTop10s:
                 type: string
               pointsBehind:
                 type: string
+                description: Points behind the season-long points leader.
